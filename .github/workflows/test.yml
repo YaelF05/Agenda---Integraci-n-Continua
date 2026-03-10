@@ -1,0 +1,28 @@
+name: CI para Agenda
+
+on:
+    push
+
+env:
+    USER_NAME: "${{ github.actor }}"
+
+jobs:
+    build_and_test:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout del Repositorio
+              uses: actions/checkout@v6
+
+            - name: Imprimir LOG Personalizado
+              run: echo "Iniciando pruebas de la agenda de $USER_NAME"
+
+            - name: Java
+              uses: actions/setup-java@v5
+              with:
+                  java-version: "23"
+                  distribution: "temurin"
+                  cache: "maven"
+
+            - name: Ejecutar Pruebas
+              run: mvn test
